@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ce soir ?</title>
+<meta name="description" content="Propose une soirée à tes potes en 10 secondes : ils reçoivent une notif et répondent en un tap.">
+<meta name="theme-color" content="#17121f">
+
+<!-- App installable (écran d'accueil) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ce soir ?">
+
+<!-- Aperçu du lien quand on le partage (WhatsApp, Messenger, SMS…) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ce soir ? · les soirées entre potes">
+<meta property="og:description" content="Propose une soirée à tes potes. Ils reçoivent une notif et répondent en un tap.">
+<meta property="og:image" content="https://bakisama78.github.io/Soir-ecopain/icons/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="stage">
+  <!-- Présentation, visible seulement sur grand écran -->
+  <section class="pitch" aria-label="Présentation de l'app">
+    <div class="brand pitch-brand"><img src="icons/icon-192.png" alt="" width="48" height="48"><span class="w">Ce soir<span> ?</span></span></div>
+    <h1>Les soirées entre potes, <em>sans</em> se perdre dans le groupe WhatsApp.</h1>
+    <p class="pitch-lead">Tu lances un plan en 10 secondes. Tes potes reçoivent une notif et répondent en un tap&nbsp;: je viens, peut-être, pas dispo.</p>
+    <ol class="pitch-steps">
+      <li><span><b>Rejoins la bande</b> avec ton prénom</span></li>
+      <li><span><b>Réponds à l'invitation</b> qui arrive en notif</span></li>
+      <li><span><b>Propose ton plan</b> et regarde les réponses tomber</span></li>
+    </ol>
+    <div class="qr-card">
+      <div class="qr" id="qr" aria-hidden="true"></div>
+      <div class="qr-text">
+        <b>Teste sur ton téléphone</b>
+        <span>Scanne le code, puis ajoute l'app à ton écran d'accueil.</span>
+        <code id="qr-url"></code>
+      </div>
+    </div>
+    <p class="pitch-fine">Démo&nbsp;: les potes sont simulés et tout reste sur ton appareil.</p>
+  </section>
+
+  <!-- L'app -->
+  <div class="phone" id="phone">
+    <div id="app" class="app"></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+    <div class="notif" id="notif" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</main>
+
+<noscript><p class="noscript">Active JavaScript pour utiliser Ce soir ?</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
