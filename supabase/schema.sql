@@ -452,6 +452,10 @@ returns void language plpgsql security definer set search_path = '' as $$
 begin
   delete from public.availability where until < now() - interval '1 day';
   delete from private.rate_limits where at < now() - interval '1 day';
+  -- Bandes devenues vides (tout le monde est parti ou a supprimé son compte)
+  delete from public.groups g
+   where g.created_at < now() - interval '1 day'
+     and not exists (select 1 from public.group_members m where m.group_id = g.id);
 end $$;
 
 -- ---------------------------------------------------------------------

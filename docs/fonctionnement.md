@@ -33,7 +33,7 @@ Une page pour s'y retrouver plus tard : ce qui tourne où, et comment c'est prot
 | `push_subscriptions` | Les téléphones abonnés aux notifs (10 au maximum par personne) |
 | `app_config` | L'adresse des fonctions serveur et la clé publique des notifs |
 
-L'app affiche les plans à venir et ceux des dernières heures. Les anciens plans restent dans la base (ils serviront peut-être un jour aux « souvenirs »). Chaque nuit, une tâche efface les « dispo » expirés et les compteurs anti-abus.
+L'app affiche les plans à venir et ceux des dernières heures. Les anciens plans restent dans la base (ils serviront peut-être un jour aux « souvenirs »). Chaque nuit, une tâche efface les « dispo » expirés, les compteurs anti-abus et les bandes devenues vides.
 
 ## Les comptes : la « clé de connexion »
 
