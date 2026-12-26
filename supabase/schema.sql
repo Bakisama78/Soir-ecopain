@@ -578,7 +578,8 @@ begin
   end if;
 end $$;
 
--- Rejoindre une autre bande avec son code (null si le code est inconnu)
+-- Rejoindre une autre bande avec son code (null si le code est inconnu).
+-- Au-delà de 20 codes faux en une heure, on bloque (pour empêcher de deviner les codes).
 create or replace function public.join_group(p_code text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -590,13 +591,16 @@ begin
   end if;
   select * into g from public.groups where invite_code = upper(btrim(p_code));
   if g.id is null then
+    if not public.svc_rate_ok('joinfail:' || uid, 20, 3600) then
+      raise exception 'Trop d’essais, réessaie dans une heure';
+    end if;
     return null;
   end if;
   insert into public.group_members (group_id, user_id) values (g.id, uid) on conflict do nothing;
   return jsonb_build_object('id', g.id, 'name', g.name, 'invite_code', g.invite_code);
 end $$;
 
--- Créer une nouvelle bande
+-- Créer une nouvelle bande (10 par jour au maximum)
 create or replace function public.create_group(p_name text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -605,6 +609,9 @@ declare
 begin
   if uid is null then
     raise exception 'Non connecté';
+  end if;
+  if not public.svc_rate_ok('newgroup:' || uid, 10, 86400) then
+    raise exception 'Trop de bandes créées aujourd’hui, réessaie demain';
   end if;
   insert into public.groups (name, created_by) values (btrim(p_name), uid) returning * into g;
   insert into public.group_members (group_id, user_id) values (g.id, uid);
@@ -636,12 +643,15 @@ returns void language sql security definer set search_path = '' as $$
   delete from public.push_subscriptions where endpoint = p_endpoint and user_id = (select auth.uid());
 $$;
 
--- Notif de test sur mes appareils
+-- Notif de test sur mes appareils (10 par heure au maximum)
 create or replace function public.send_test_push()
 returns void language plpgsql security definer set search_path = '' as $$
 begin
   if (select auth.uid()) is null then
     raise exception 'Non connecté';
+  end if;
+  if not public.svc_rate_ok('testpush:' || (select auth.uid()), 10, 3600) then
+    return;
   end if;
   perform private.notify_event(jsonb_build_object('event', 'test', 'user_id', (select auth.uid())));
 end $$;

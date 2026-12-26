@@ -457,6 +457,39 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
 .sheet > * { flex-shrink: 0; }
 .grab { width: 40px; height: 5px; border-radius: 99px; background: var(--line); align-self: center; }
 
+/* ---------- Vraie app (v3) ---------- */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.group-pill.offline { color: var(--lamp); border-color: rgba(255, 181, 71, .45); }
+.welcome .wtext { margin: 0; font-size: 14px; line-height: 1.45; }
+.code-inline { font-family: var(--display); font-weight: 800; letter-spacing: .12em; color: var(--ink); }
+
+/* Plan annulé */
+.card.cancelled { opacity: .62; }
+.card.cancelled::before { background: var(--faint); }
+.card.cancelled h3 { text-decoration: line-through; text-decoration-color: var(--muted); }
+.status.cancelled { color: var(--neon); border-color: rgba(255, 93, 143, .55); }
+.cancel-note { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--neon-soft); color: var(--ink); font-size: 14px; font-weight: 500; }
+
+/* Chargement / hors ligne */
+.splash { justify-content: center; align-items: center; text-align: center; gap: 14px; }
+.splash .brand { font-size: 38px; }
+.splash p { margin: 0; }
+
+/* Inscription */
+.invite-box { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 181, 71, .16), rgba(255, 93, 143, .1)); border: 1px solid rgba(255, 181, 71, .4); font-size: 15px; }
+.invite-box small { color: var(--muted); font-size: 13px; }
+.ob-links { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 2px; }
+.link { color: var(--muted); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); padding: 8px 6px; text-align: center; }
+.link:hover { color: var(--ink); }
+
+/* Réglages : bandes, clé */
+.setting.col { flex-direction: column; align-items: stretch; }
+.setting.band { width: 100%; text-align: left; color: inherit; font: inherit; }
+.setting.band.on { border-color: rgba(79, 209, 161, .5); }
+.band-on { color: var(--ok); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.qr-key { align-self: center; background: #fff; border-radius: 14px; padding: 12px; line-height: 0; }
+.qr-key img, .qr-key canvas { display: block; width: 180px; height: 180px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }

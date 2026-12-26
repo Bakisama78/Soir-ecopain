@@ -40,19 +40,19 @@
     <h1>Les soirées entre potes, <em>sans</em> se perdre dans le groupe WhatsApp.</h1>
     <p class="pitch-lead">Tu lances un plan en 10 secondes. Tes potes reçoivent une notif et répondent en un tap&nbsp;: je viens, peut-être, pas dispo.</p>
     <ol class="pitch-steps">
-      <li><span><b>Rejoins la bande</b> avec ton prénom</span></li>
-      <li><span><b>Réponds à l'invitation</b> qui arrive en notif</span></li>
-      <li><span><b>Propose ton plan</b> et regarde les réponses tomber</span></li>
+      <li><span><b>Crée ta bande</b> et envoie le lien à tes potes</span></li>
+      <li><span><b>Propose un plan</b> : chez toi ou dehors, ce soir ou samedi</span></li>
+      <li><span><b>Ils reçoivent une notif</b> et répondent en un tap</span></li>
     </ol>
     <div class="qr-card">
       <div class="qr" id="qr" aria-hidden="true"></div>
       <div class="qr-text">
-        <b>Teste sur ton téléphone</b>
-        <span>Scanne le code, puis ajoute l'app à ton écran d'accueil.</span>
+        <b>Ouvre-la sur ton téléphone</b>
+        <span>Scanne le code, puis ajoute l'app à ton écran d'accueil pour recevoir les notifs.</span>
         <code id="qr-url"></code>
       </div>
     </div>
-    <p class="pitch-fine">Démo&nbsp;: les potes sont simulés et tout reste sur ton appareil.</p>
+    <p class="pitch-fine">Gratuit, sans pub, sans store. Envie de voir avant&nbsp;? <a href="demo/">Essaie la démo</a> avec des potes simulés.</p>
   </section>
 
   <!-- L'app -->
@@ -67,6 +67,8 @@
 
 <noscript><p class="noscript">Active JavaScript pour utiliser Ce soir ?</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/vendor/supabase.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>
